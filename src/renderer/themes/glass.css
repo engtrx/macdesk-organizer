@@ -1,0 +1,182 @@
+/* ============ Base Glass Styles ============ */
+* { box-sizing: border-box; }
+
+:root {
+  --mac-bg: rgba(255, 255, 255, 0.55);
+  --mac-card: rgba(255, 255, 255, 0.35);
+  --mac-accent: #007aff;
+  --mac-text: #1d1d1f;
+  --mac-muted: #6e6e73;
+  --mac-border: rgba(255, 255, 255, 0.4);
+  --mac-radius: 14px;
+  --mac-font: -apple-system, 'SF Pro Display', 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mac-font);
+  background: transparent;
+  color: var(--mac-text);
+  overflow: hidden;
+}
+
+.mac-app {
+  background: var(--mac-bg);
+  backdrop-filter: blur(40px) saturate(200%) brightness(1.05);
+  -webkit-backdrop-filter: blur(40px) saturate(200%) brightness(1.05);
+  border-radius: 16px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--mac-border);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mac-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  -webkit-app-region: drag;
+}
+.mac-titlebar h1 { font-size: 15px; font-weight: 600; margin: 0; }
+
+.traffic-lights { display: flex; gap: 8px; -webkit-app-region: no-drag; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.dot.red { background: #ff5f57; }
+.dot.yellow { background: #febc2e; }
+.dot.green { background: #28c840; }
+
+.mac-content { padding: 20px 24px; flex: 1; overflow: auto; -webkit-app-region: no-drag; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+.mac-button {
+  background: var(--mac-card);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  -webkit-app-region: no-drag;
+  backdrop-filter: blur(15px);
+}
+.mac-button.primary { background: var(--mac-accent); color: white; border-color: transparent; }
+.mac-button:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+.status {
+  padding: 8px 12px;
+  background: rgba(0, 122, 255, 0.15);
+  color: var(--mac-accent);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  backdrop-filter: blur(10px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.mac-card {
+  background: var(--mac-card);
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  border-radius: var(--mac-radius);
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.mac-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.card-header h3 { margin: 0; font-size: 14px; }
+.badge { background: var(--mac-accent); color: white; border-radius: 10px; padding: 2px 8px; font-size: 11px; }
+
+.file-list { list-style: none; margin: 0; padding: 0; font-size: 12px; color: var(--mac-muted); }
+.file-list li { padding: 3px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-list li.more { color: var(--mac-accent); font-weight: 600; }
+
+.theme-switcher { display: flex; gap: 6px; -webkit-app-region: no-drag; flex-wrap: wrap; }
+.theme-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.theme-btn:hover { background: rgba(255, 255, 255, 0.7); }
+
+/* ============ Theme 1: Sonoma ============ */
+body[data-theme="sonoma"] {
+  --mac-bg: rgba(240, 245, 255, 0.55);
+  --mac-card: rgba(255, 255, 255, 0.35);
+  --mac-accent: #007aff;
+  --mac-text: #1d1d1f;
+}
+
+/* ============ Theme 2: Big Sur ============ */
+body[data-theme="bigsur"] {
+  --mac-bg: rgba(230, 250, 255, 0.55);
+  --mac-card: rgba(255, 255, 255, 0.35);
+  --mac-accent: #00b4d8;
+  --mac-text: #0a2540;
+}
+
+/* ============ Theme 3: Ventura ============ */
+body[data-theme="ventura"] {
+  --mac-bg: rgba(255, 245, 235, 0.55);
+  --mac-card: rgba(255, 250, 245, 0.35);
+  --mac-accent: #ff6b35;
+  --mac-text: #3d2817;
+}
+
+/* ============ Theme 4: Monterey ============ */
+body[data-theme="monterey"] {
+  --mac-bg: rgba(240, 235, 255, 0.55);
+  --mac-card: rgba(255, 250, 255, 0.35);
+  --mac-accent: #5e5ce6;
+  --mac-text: #2a1a4d;
+}
+
+/* ============ Theme 5: Dark Glass ============ */
+body[data-theme="dark"] {
+  --mac-bg: rgba(30, 30, 35, 0.55);
+  --mac-card: rgba(60, 60, 70, 0.4);
+  --mac-accent: #0a84ff;
+  --mac-text: #f5f5f7;
+  --mac-muted: #a1a1a6;
+  --mac-border: rgba(255, 255, 255, 0.15);
+}
+
+body[data-theme="dark"] .mac-titlebar {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+body[data-theme="dark"] .mac-card {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+body[data-theme="dark"] .file-list { color: var(--mac-muted); }
+body[data-theme="dark"] .theme-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.2);
+  }
